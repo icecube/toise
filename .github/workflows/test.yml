@@ -21,7 +21,7 @@ jobs:
           environments: dev
 
       - name: Run unit tests
-        shell: pixi run bash -e {0}
+        shell: pixi run -e dev bash -e {0}
         run: |
           pytest tests
 

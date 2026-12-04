@@ -30,12 +30,14 @@ photospline = ">=2.4.3,<3"
 
 [pypi-dependencies]
 easy-cache = ">=2.0.0, <3"
+# secret easy-cache dep
+six = "*"
 pydashi = {url = "https://github.com/IceCube-SPNO/dashi/releases/download/v2.0.0/pydashi-2.0.0-py3-none-any.whl"}
 toise = {path = ".", editable = true}
 
 [environments.dev.dependencies]
 pytest = ">=9.2.0,<10"
-nbmake = ">=1.5.5,<2"
 
 [environments.dev.pypi-dependencies]
 pytest-pinned = ">=0.4.2, <0.5"
+nbmake = ">=1.5.5,<2"
