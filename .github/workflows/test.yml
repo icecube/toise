@@ -14,22 +14,14 @@ jobs:
         shell: bash -l {0}
     steps:
       - uses: actions/checkout@v2
-
-      - name: Set up conda environment
-        uses: mamba-org/setup-micromamba@v1
+      - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environment-file: conda-lock.yml
-          environment-name: ci
-          create-args: --category main dev
-
-      - name: Install project
-        env:
-          ICECUBE_PASSWORD: ${{ secrets.ICECUBE_PASSWORD }}
-        run: |
-          pip install --no-deps .
-          pip check
+          pixi-version: v0.86.0
+          cache: true
+          environments: dev
 
       - name: Run unit tests
+        shell: pixi run bash -e {0}
         run: |
           pytest tests
 
