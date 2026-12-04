@@ -19,16 +19,16 @@ sensitivities in different units depending on context.
 ## Installation
 
 The way to install `toise` and its depedencies is
-with [`micromamba`](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)[^1]. If you do not already have `micromamba` on your system,
+with [`pixi`](https://pixi.prefix.dev/latest/installation/)[^1]. If you do not already have `pixi` on your system,
 
 ```console
-"${SHELL}" <(curl -L micro.mamba.pm/install.sh)
+curl -fsSL https://pixi.sh/install.sh | sh
 ```
 
 or, os macOS with Homebrew:
 
 ```console
-brew install micromamba
+brew install pixi 
 ```
 
 Next, obtain `toise`:
@@ -40,23 +40,10 @@ git clone git@github.com:icecube/toise.git
 Then, from the `toise` source directory, create a new environment:
 ```sh
 cd toise
-micromamba create -n toise --file conda-lock.yml
-micromamba run -n toise pip install -e .
+pixi install 
 ```
 
-If you have a Jupyter notebook installation from another conda environment, you should now be able to open this notebook in Jupyter and select the "Python [conda env:miniconda3-toise]" kernel.
-
-Otherwise, activate the environment with `micromamba activate toise`. This should leave you with a prompt that looks like
-```
-(toise) [jakob@TheInfoSphere3:~]$.
-```
-
-If you'd like to install jupyter at this stage, you can do: 
-```
-micromamba install --channel conda-forge notebook
-```
-
-[^1]: micromamba is a fast, small, [mostly] drop-in replacement for the [conda](https://docs.conda.io/projects/conda/en/stable/) package manager. 
+This will create a Python environment at .pixi/envs/default that you can use e.g. in Jupyter notebooks.
 
 ## Adding your detector to toise
 
