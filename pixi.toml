@@ -15,7 +15,7 @@ name = "toise"
 backend = { name = "pixi-build-python", version = "0.*" }
 
 [dependencies]
-python = ">=3.10"
+python-nusigma = {path = "conda-recipes/nusigma"}
 numpy = ">=2.5.5,<3"
 scipy = ">=1.18.1,<2"
 healpy = ">=1.20.1,<2"
@@ -26,7 +26,9 @@ pyyaml = ">=6.0.3,<7"
 tqdm = ">=4.70.1,<5"
 toolz = ">=1.2.0,<2"
 lazy-object-proxy = ">=1.13.0,<2"
-photospline = ">=2.4.3,<3"
+photospline = ">=2,<3"
+nuflux = ">=2,<3"
+pandas = ">=3.1.2,<4"
 
 [pypi-dependencies]
 easy-cache = ">=2.0.0, <3"
