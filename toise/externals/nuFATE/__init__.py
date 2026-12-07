@@ -64,7 +64,7 @@ class NeutrinoCascade(object):
         wf = np.exp(w[..., None] * np.asarray(column_density)[None, ...])
         # transform back to energy basis and pseudo-integrate to obtain a
         # survival probability
-        return np.dot(v, wf * ci[..., None]).T / flux0
+        return (np.dot(v, wf * ci[..., None]).T / flux0).real
 
     def transfer_matrix(self, cos_zenith, depth=0.5):
         """
