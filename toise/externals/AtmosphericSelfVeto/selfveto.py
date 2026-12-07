@@ -33,6 +33,7 @@ This script is nearly identical to the one distributed with http://arxiv.org/abs
 # POSSIBILITY OF SUCH DAMAGE.
 
 import numpy as np
+from enum import IntEnum
 
 
 def overburden(cos_theta, depth=1950, elevation=2400):
@@ -168,7 +169,8 @@ def elbert_yield(
     return icdf
 
 
-class ParticleType(object):
+
+class ParticleType(IntEnum):
     PPlus = 14
     He4Nucleus = 402
     N14Nucleus = 1407
@@ -192,9 +194,7 @@ def gaisser_flux(energy, ptype):
     else:
         z = ptype % 100
 
-    codes = sorted(
-        [v for v in list(ParticleType.__dict__.values()) if isinstance(v, int)]
-    )
+    codes = list(ParticleType)
     idx = codes.index(ptype)
 
     # normalizations for each element

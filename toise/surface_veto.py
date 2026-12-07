@@ -1,6 +1,7 @@
 import os
 import pickle
 from copy import copy
+from enum import IntEnum
 
 import healpy
 import numpy as np
@@ -246,7 +247,7 @@ def minimum_muon_energy(distance, emin=1e3):
     return 10 ** polynomial(distance, (a, b / 1e4, c / 1e10))
 
 
-class ParticleType(object):
+class ParticleType(IntEnum):
     PPlus = 14
     He4Nucleus = 402
     N14Nucleus = 1407
@@ -270,9 +271,7 @@ def gaisser_flux(energy, ptype):
     else:
         z = ptype % 100
 
-    codes = sorted(
-        [v for v in list(ParticleType.__dict__.values()) if isinstance(v, int)]
-    )
+    codes = list(ParticleType)
     idx = codes.index(ptype)
 
     # normalizations for each element
@@ -375,10 +374,7 @@ def bundle_flux_at_depth(emu, cos_theta):
         np.log10(penergy) - logstep / 2.0
     )
 
-    ptypes = [
-        getattr(ParticleType, pt)
-        for pt in ("PPlus", "He4Nucleus", "N14Nucleus", "Al27Nucleus", "Fe56Nucleus")
-    ]
+    ptypes = list(ParticleType)
     A = [[pt / 100, 1][pt == ParticleType.PPlus] for pt in ptypes]
     for i, (ptype, a) in enumerate(zip(ptypes, A)):
         # hobo-integrate the flux over primary energy bins
