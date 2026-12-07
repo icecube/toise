@@ -223,7 +223,7 @@ def logspace(start, stop, num):
     stop = np.asarray(stop)[..., None]
     num = int(num)
     step = (stop - start) / float(num - 1)
-    y = (np.core.numeric.arange(0, num) * step + start).squeeze()
+    y = (np.arange(0, num) * step + start).squeeze()
     return 10**y
 
 
