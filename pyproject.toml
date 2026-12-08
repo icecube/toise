@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toise"
+version = "0.1"
+description = "Benchmark analysis suite for high-energy, under-ice neutrino detectors"
+authors = [{ name = "Jakob van Santen", email = "jakob.van.santen@desy.de" }]
+
+[project.urls]
+Homepage = "https://github.com/icecube/gen2-analysis"
+
+[project.scripts]
+toise-figure-data = "toise.figures.cli:make_figure_data"
+toise-plot = "toise.figures.cli:make_figure"
+toise-table = "toise.figures.cli:make_table"
+
+[tool.setuptools.packages.find]
+where = ["."]
+namespaces = false
+
+[tool.setuptools.package-data]
+toise = ["data/**/*"]

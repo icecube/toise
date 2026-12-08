@@ -242,7 +242,7 @@ class DISCrossSection(object):
 
         :param enu: incoming neutrino energy in GeV
         :param ef: outcoming lepton energy in GeV
-        :returns: d\sigma/dE_f in cm^2 GeV^-1
+        :returns: d\\sigma/dE_f in cm^2 GeV^-1
         """
         # convert to dsigma/dE_f (cm^2 GeV^-1)
         return self.dPdx(enu, ef / enu) / enu * self.total(enu)

@@ -33,6 +33,7 @@ This script is nearly identical to the one distributed with http://arxiv.org/abs
 # POSSIBILITY OF SUCH DAMAGE.
 
 import numpy as np
+from enum import IntEnum
 
 
 def overburden(cos_theta, depth=1950, elevation=2400):
@@ -168,7 +169,7 @@ def elbert_yield(
     return icdf
 
 
-class ParticleType(object):
+class ParticleType(IntEnum):
     PPlus = 14
     He4Nucleus = 402
     N14Nucleus = 1407
@@ -192,9 +193,7 @@ def gaisser_flux(energy, ptype):
     else:
         z = ptype % 100
 
-    codes = sorted(
-        [v for v in list(ParticleType.__dict__.values()) if isinstance(v, int)]
-    )
+    codes = list(ParticleType)
     idx = codes.index(ptype)
 
     # normalizations for each element
@@ -223,7 +222,7 @@ def logspace(start, stop, num):
     stop = np.asarray(stop)[..., None]
     num = int(num)
     step = (stop - start) / float(num - 1)
-    y = (np.core.numeric.arange(0, num) * step + start).squeeze()
+    y = (np.arange(0, num) * step + start).squeeze()
     return 10**y
 
 
@@ -652,7 +651,6 @@ def plot_response_function(enu, depth, cos_theta, kind):
 
 
 if __name__ == "__main__":
-
     import sys
     from optparse import OptionGroup, OptionParser
 
@@ -701,7 +699,6 @@ if __name__ == "__main__":
         plot_passing_rate(opts.depth)
         sys.exit(0)
     elif opts.plot == "response":
-
         plot_response_function(
             opts.energy,
             opts.depth,
