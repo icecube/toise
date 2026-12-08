@@ -27,8 +27,8 @@ tqdm = ">=4.70.1,<5"
 toolz = ">=1.2.0,<2"
 lazy-object-proxy = ">=1.13.0,<2"
 photospline = ">=2,<3"
-nuflux = ">=2,<3"
-pandas = ">=3.1.2,<4"
+nuflux = ">2,<3"
+pandas = ">=3,<4"
 
 [pypi-dependencies]
 easy-cache = ">=2.0.0, <3"

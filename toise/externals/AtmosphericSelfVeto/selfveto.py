@@ -169,7 +169,6 @@ def elbert_yield(
     return icdf
 
 
-
 class ParticleType(IntEnum):
     PPlus = 14
     He4Nucleus = 402

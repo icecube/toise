@@ -71,7 +71,7 @@ class AnalyticPassingFraction(object):
         knots = list(map(pad_knots, list(map(edges, centers))))
 
         ndim = pr.ndim
-        return pr, centers, knots, [2] * ndim, [1e-16] * ndim, [2] * ndim
+        return pr, centers, knots, [3] * ndim, [1e-16] * ndim, [2] * ndim
 
     def _create_spline(self, kind, veto_threshold):
         import photospline
